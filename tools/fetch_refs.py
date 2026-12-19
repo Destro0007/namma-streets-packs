@@ -26,7 +26,10 @@ def api(params):
     url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
     for i in range(5):
         try:
-            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60))
+            d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60))
+            if "error" not in d:
+                return d
+            print("api busy", d["error"].get("code"), flush=True)
         except Exception as e:
             print("api retry", e, flush=True)
             time.sleep(20 * (i + 1))
