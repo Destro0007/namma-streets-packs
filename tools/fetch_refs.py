@@ -4,17 +4,17 @@ import json, os, re, sys, time, urllib.parse, urllib.request
 
 UA = {"User-Agent": "NammaStreetsRefBot/1.0 (https://github.com/Destro0007/namma-streets-packs)"}
 PLACES = {
-    "mg_road": "MG Road Bangalore", "brigade_road": "Brigade Road Bangalore",
+    "mg_road": "M.G. Road Bengaluru|MG Road Bangalore metro|Mahatma Gandhi Road Bangalore", "brigade_road": "Brigade Road Bengaluru|Brigade Road",
     "church_street": "Church Street Bangalore", "commercial_street": "Commercial Street Bangalore",
-    "cubbon_park": "Cubbon Park", "vidhana_soudha": "Vidhana Soudha",
-    "kr_market": "KR Market Bangalore", "majestic": "Kempegowda bus station Majestic Bangalore",
+    "cubbon_park": "Cubbon Park", "vidhana_soudha": "Vidhana Soudha Bengaluru|Vidhana Soudha|Vidhana Soudha night",
+    "kr_market": "KR Market Bangalore", "majestic": "Majestic Bangalore|Kempegowda Bus Station|Bangalore City railway station",
     "shivajinagar": "Shivajinagar Bangalore", "ulsoor": "Ulsoor lake Bangalore",
-    "chinnaswamy": "Chinnaswamy Stadium", "indiranagar": "Indiranagar Bangalore",
-    "koramangala": "Koramangala Bangalore", "silk_board": "Silk Board junction Bangalore",
-    "lalbagh": "Lalbagh Bangalore", "bangalore_palace": "Bangalore Palace",
-    "race_course_road": "Race Course Road Bangalore", "namma_metro": "Namma Metro Purple Line station",
+    "chinnaswamy": "Chinnaswamy Stadium", "indiranagar": "Indiranagar|100 Feet Road Indiranagar|Indiranagar Bengaluru",
+    "koramangala": "Koramangala Bangalore", "silk_board": "Silk Board junction|Silk Board flyover|Hosur Road Bangalore",
+    "lalbagh": "Lalbagh Bangalore", "bangalore_palace": "Bangalore Palace|Bengaluru Palace",
+    "race_course_road": "Race Course Road Bangalore|Taj West End|Bangalore Turf Club", "namma_metro": "Namma Metro Purple Line station",
     "whitefield": "Whitefield Bangalore", "nandi_hills": "Nandi Hills",
-    "street_shops": "Bangalore street shops", "autos": "auto rickshaw Bangalore",
+    "street_shops": "Bangalore street shops|Bengaluru shops street|Bangalore market street", "autos": "auto rickshaw Bangalore|autorickshaw Bengaluru|Bangalore autorickshaw",
     "bmtc_bus": "BMTC bus", "night_traffic": "Bangalore traffic night",
 }
 PER = 8
@@ -33,12 +33,16 @@ def api(params):
     return {}
 
 
-for slug, q in PLACES.items():
+for slug, qs in PLACES.items():
+  got = 0
+  for q in qs.split("|"):
+    if got >= PER:
+        break
     d = api({"action": "query", "generator": "search", "gsrnamespace": "6",
              "gsrsearch": q + " filetype:bitmap", "gsrlimit": "40", "prop": "imageinfo",
              "iiprop": "url|extmetadata|mime", "iiurlwidth": "1600", "format": "json"})
     pages = sorted((d.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
-    got = 0
+    print(" ", repr(q), len(pages), "results", "" if pages else str(d)[:200], flush=True)
     for p in pages:
         if got >= PER:
             break
@@ -53,6 +57,8 @@ for slug, q in PLACES.items():
             continue
         artist = re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", "unknown")).strip()
         fn = re.sub(r"[^A-Za-z0-9._-]+", "_", p["title"][5:])[:80]
+        if os.path.exists(f"{out}/{slug}/{fn}"):
+            continue
         try:
             data = urllib.request.urlopen(urllib.request.Request(ii.get("thumburl") or ii["url"], headers=UA), timeout=90).read()
         except Exception as e:
@@ -64,8 +70,8 @@ for slug, q in PLACES.items():
         credits.append(f"{slug}/{fn} | {artist} | {lic} | {ii.get('descriptionurl')}")
         got += 1
         time.sleep(1)
-    print(slug, got, flush=True)
     time.sleep(3)
+  print(slug, got, flush=True)
 
 open(f"{out}/CREDITS.txt", "w").write(
     "Wikimedia Commons photos: file | author | licence | source page.\n"
