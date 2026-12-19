@@ -1,0 +1,23 @@
+name: Fetch Bengaluru reference photos
+on:
+  workflow_dispatch:
+  push:
+    paths: [tools/fetch_refs.py, .github/workflows/fetch-refs.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - run: python3 tools/fetch_refs.py refs
+      - name: Publish as release asset
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cd refs && zip -qr ../bengaluru-reference-photos.zip . && cd ..
+          gh release delete reference-photos -y --cleanup-tag || true
+          gh release create reference-photos bengaluru-reference-photos.zip refs/CREDITS.txt \
+            --title "Bengaluru reference photos (CC, Wikimedia Commons)" \
+            --notes "Auto-downloaded free-licence photos per game location. See CREDITS.txt." --target "${{ github.sha }}"
