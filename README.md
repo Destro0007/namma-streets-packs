@@ -8,8 +8,9 @@ city, and explore from MG Road to Whitefield. **This is a free test build: expec
 
 | Platform | Download | Size |
 |---|---|---|
-| **Android** phone (Android 7+) | [namma-streets.apk](https://github.com/Destro0007/namma-streets-packs/releases/download/game/namma-streets.apk) | ~540 MB |
-| **Windows PC** (64-bit) | [namma-streets-windows.zip](https://github.com/Destro0007/namma-streets-packs/releases/download/game/namma-streets-windows.zip) | ~540 MB |
+| **Android** phone (Android 7+) | [namma-streets.apk](https://github.com/Destro0007/namma-streets-packs/releases/download/game/namma-streets.apk) | ~580 MB |
+| **Android Lite** (smaller download) | [namma-streets-lite.apk](https://github.com/Destro0007/namma-streets-packs/releases/download/game/namma-streets-lite.apk) | ~270 MB |
+| **Windows PC** (64-bit) | [namma-streets-windows.zip](https://github.com/Destro0007/namma-streets-packs/releases/download/game/namma-streets-windows.zip) | ~570 MB |
 
 All files and release notes: [Releases → game](https://github.com/Destro0007/namma-streets-packs/releases/tag/game).
 The build is updated automatically every time the game changes.
@@ -19,11 +20,15 @@ The build is updated automatically every time the game changes.
 Everything added since the first test build on 21 Dec:
 
 - **Real Bengaluru:** real building heights, hills and the dip around Ulsoor Lake, 52 landmark look-alikes (including UB City, the Lalbagh Glass House and Bull Temple), and buildings in 8 different styles with temple, mosque and church tops.
-- **Story:** short story scenes before and after every mission, fairer missions with checkpoints, and a city that remembers what you did.
-- **Bikes and cars:** realistic getting on bikes and into cars, lock picking and hot-wiring, home garage, upgrades and new paint at Immu Motors, and a Property app.
-- **Fights and police:** fights built for a touch screen, smarter police on foot and in cars, police stations, and taking back the streets from gangs.
-- **Raghu:** skills, energy, the gym, weapons carried on his body and a talwar.
-- **Street life:** street events, flyover stunt jumps, festival nights, street dogs you can play fetch with and cows you can shoo, and a 100% tracker.
+- **New look:** warmer light and haze, filled-in empty lots (compound walls, sheds, kiosks, shrines), water tanks, laundry, wall ads and rangoli, neighbourhoods that look different, Bengaluru clothes and helmets, and outfits for Raghu at Namma Threads.
+- **Busier streets:** crowds in the distance, people waiting at bus stops and queuing at stalls, two-wheelers swarming at red lights, and street sound that sounds recorded.
+- **Story:** a 32-second intro that ends in a bike chase, short story scenes before and after every mission, fairer missions with checkpoints, 30 hand-written side missions, and a city that remembers what you did.
+- **Your own ride:** realistic getting on bikes and into cars, lock picking and hot-wiring, a home garage, upgrades and new paint at Immu Motors, a Property app, a ride that grips better the more you drive it, a CALL button that brings it to you and an AUTO button that drives you along the GPS route.
+- **Fights and police:** fights built for a touch screen, smarter police on foot and in cars, police stations, taking back the streets from gangs, and people who back away when you carry a weapon.
+- **Things to do:** Namma Cycle bikes at metro stations, bus rides, swan pedal boats and fishing at Ulsoor Lake, paragliding at Nandi Hills, carrom, kabaddi, kite fights in Cubbon Park, yoga and a triathlon, a shooting range at Kaval Arms, street events, flyover stunt jumps and festival nights.
+- **Raghu:** skills, energy, the gym, a body that changes with food and exercise, weapons carried on his body and a talwar.
+- **Every day:** three daily challenges, NammaGram clips of your near misses and stunts, street dogs you can play fetch with, cows you can shoo, and a 100% tracker.
+- **Easier to play:** buttons that only show when you need them, one notice at a time, smaller mission markers, no GitHub account needed, and a Lite APK for phones with less space.
 - **Fixes:** about 66 glitch and crash fixes. Story choices no longer get stuck, the back button no longer closes the game, the game saves when it goes to the background, the game runs smoother on low-end phones, and money, health and buttons stay clear of the camera hole.
 
 ### Install on Android
