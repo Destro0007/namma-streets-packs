@@ -14,6 +14,18 @@ city, and explore from MG Road to Whitefield. **This is a free test build: expec
 All files and release notes: [Releases → game](https://github.com/Destro0007/namma-streets-packs/releases/tag/game).
 The build is updated automatically every time the game changes.
 
+## What's new (24 Dec 2026)
+
+Everything added since the first test build on 21 Dec:
+
+- **Real Bengaluru:** real building heights, hills and the dip around Ulsoor Lake, 52 landmark look-alikes (including UB City, the Lalbagh Glass House and Bull Temple), and buildings in 8 different styles with temple, mosque and church tops.
+- **Story:** short story scenes before and after every mission, fairer missions with checkpoints, and a city that remembers what you did.
+- **Bikes and cars:** realistic getting on bikes and into cars, lock picking and hot-wiring, home garage, upgrades and new paint at Immu Motors, and a Property app.
+- **Fights and police:** fights built for a touch screen, smarter police on foot and in cars, police stations, and taking back the streets from gangs.
+- **Raghu:** skills, energy, the gym, weapons carried on his body and a talwar.
+- **Street life:** street events, flyover stunt jumps, festival nights, street dogs you can play fetch with and cows you can shoo, and a 100% tracker.
+- **Fixes:** about 66 glitch and crash fixes. Story choices no longer get stuck, the back button no longer closes the game, the game saves when it goes to the background, the game runs smoother on low-end phones, and money, health and buttons stay clear of the camera hole.
+
 ### Install on Android
 
 1. Open the APK link above on your phone (use Wi-Fi, it is a big file).
